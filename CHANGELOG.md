@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Fixes from the 2026-11-10 package review. Addresses derived from BIP84 keys are byte-identical to 0.1.1.
 
 ### Breaking
+- **Node.js 22.12 or newer is required** (`engines`). Node 20 is past end of life. CI now runs on Node 22, 24 and 26.
 - **`zpubToAddress` / `zpubToAddressForAsset` accept BIP84 version bytes only by default** — `zpub`
   (mainnet) or `vpub` (testnet). Any other SLIP-132 version (`xpub`/`tpub`/`Ltub`/`ttub`/`ypub`/`Mtub`/`upub`)
   now throws the new `NonBip84KeyError`: those bytes don't say BIP84, so the library can't tell whether the
