@@ -45,9 +45,8 @@ sides:
   signer) — **never a shared server**. They **output PUBLIC material only** — a `zpub`/`vpub`, an `npub` — and
   never return, log, persist, or transmit the seed, the mnemonic, or any private byte.
 - 👁️ **Public-side — watch-only, safe anywhere** (`zpubToAddress`, `inspectZpub`, `assertPublicOnly`). Reads
-  addresses off a public `zpub`. This side **mirrors [`hj-pay`](https://github.com/HumanjavaEnterprises)
-  byte-for-byte** — same decode, same BIP84 P2WPKH bech32 — so the two libraries never disagree about which
-  address a `zpub` produces. It **rejects every private-key shape** (`xprv`/`zprv`/`Ltpv`/…, a raw scalar, a
+  addresses off a public `zpub`. This side is **pinned byte-for-byte** to an independent `node:crypto`
+  oracle and the published BIP84 vectors, so any watch-only consumer derives the same address from a `zpub`. It **rejects every private-key shape** (`xprv`/`zprv`/`Ltpv`/…, a raw scalar, a
   seed phrase, *and a `zprv` re-versioned to wear a `zpub` prefix*) on a prefix check AND on the decoded key
   byte.
 
@@ -64,7 +63,7 @@ the watch-only world. If a design needs the seed on a server to work, it is usin
 | a BIP84 `zpub`/`vpub` (public) | `.../change/index` | a receive address (`bc1…`/`ltc1…`/`tb1…`/`tltc1…`) |
 | a `zpub` | — | inspect: asset, network, purpose, SLIP-132 label, fingerprint |
 
-Account level (depth 3) is the export unit — the shape `hj-pay` expects.
+Account level (depth 3) is the export unit — the shape a watch-only receiving service expects.
 
 **Why LTC keys are `zpub`, never `Ltub`:** [SLIP-132](https://github.com/satoshilabs/slips/blob/master/slip-0132.md)
 registers no Litecoin native-segwit version. `Ltub` (`0x019da462`) is P2PKH, path `m/44'/2'`, and `Mtub`
@@ -187,8 +186,8 @@ const partiallySigned = mine.toPsbt();                         // hand back; a c
 - **BIP84 published vectors** — the `abandon … about` mnemonic derives the canonical account
   `zpub6rFR7y4Q2Aij…` and its first addresses `bc1qcr8te4…` (0/0), `bc1qnjg0jd8…` (0/1), `bc1q8c6fshw…`
   (1/0), character for character.
-- **Round-trip pin to hj-pay** — `zpubToAddress` is checked against an independent `node:crypto`-only
-  reference implementation (the same oracle hj-pay's own tests use), pinning the two libraries together.
+- **Round-trip pin** — `zpubToAddress` is checked against an independent `node:crypto`-only
+  reference implementation, so any consumer using the same oracle agrees byte-for-byte.
 - **LTC cross-check** — no published BIP84 LTC vectors exist, so a second minimal HDKey path and an
   independent oracle must agree with `keys.ts`, and the `ltc1…` witness programs must equal the published
   BTC vectors' programs.

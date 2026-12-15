@@ -1,8 +1,8 @@
 /**
  * SLIP-132 extended-key version bytes — the byte-for-byte shared vocabulary with
- * `hj-pay` (colabrelay.sdk `src/pay/derive.ts`).
+ * the downstream watch-only consumer.
  *
- * `PUBLIC_VERSIONS` is COPIED from hj-pay so the two libraries can never disagree
+ * `PUBLIC_VERSIONS` is kept in lockstep with that consumer so the two can never disagree
  * about what a given extended PUBLIC key means. `PRIVATE_VERSIONS` is the reject
  * set — every extended PRIVATE key version — used by {@link assertPublicOnly} so a
  * `zprv`/`Ltpv`/… (or a private key re-versioned to *wear* a public prefix) is
@@ -36,8 +36,8 @@ export interface VersionRow {
 /**
  * SLIP-132 extended PUBLIC key version bytes we accept.
  *
- * ⚠️ COPIED VERBATIM from hj-pay (`colabrelay.sdk.src/src/pay/derive.ts`
- * `PUBLIC_VERSIONS`). Keep the two in lockstep — a divergence here means the two
+ * ⚠️ Kept in lockstep with the downstream watch-only consumer's
+ * `PUBLIC_VERSIONS`. Keep the two in lockstep — a divergence here means the two
  * libraries would derive different addresses (or accept/reject differently) for the
  * same key.
  */
@@ -104,7 +104,7 @@ export const PUBLIC_VERSIONS: Record<string, VersionRow> = {
 
 /**
  * Extended PRIVATE key versions — listed so an error can name what was handed in.
- * COPIED from hj-pay's `PRIVATE_VERSIONS`. The 0x00 key-byte check in
+ * The full private-version reject set. The 0x00 key-byte check in
  * {@link assertPublicOnly} is the real, exhaustive guard.
  */
 export const PRIVATE_VERSIONS: Record<string, string> = {
@@ -119,7 +119,7 @@ export const PRIVATE_VERSIONS: Record<string, string> = {
   '0436ef7d': 'ttpv',
 };
 
-/** Human-readable prefixes that mean "this string can move money". COPIED from hj-pay. */
+/** Human-readable prefixes that mean "this string can move money". */
 export const PRIVATE_PREFIXES = [
   'xprv',
   'yprv',
@@ -133,7 +133,7 @@ export const PRIVATE_PREFIXES = [
   'nsec', // Nostr private key — also never ours to hold
 ];
 
-/** bech32 human-readable parts, per asset + network. COPIED from hj-pay's `HRP`. */
+/** bech32 human-readable parts, per asset + network. */
 export const HRP: Record<ChainAsset, Record<ChainNetwork, string>> = {
   BTC: { mainnet: 'bc', testnet: 'tb' },
   LTC: { mainnet: 'ltc', testnet: 'tltc' },

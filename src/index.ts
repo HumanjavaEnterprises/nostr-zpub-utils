@@ -8,7 +8,7 @@
  * THE ONE HARD BOUNDARY: seed-touching functions (`mnemonicToZpub`, `seedToZpub`,
  * `mnemonicToIdentity`) are ENCLAVE/CLIENT-ONLY and output PUBLIC material only. The
  * public side (`zpubToAddress`, `inspectZpub`, `assertPublicOnly`) is watch-only,
- * mirrors hj-pay byte-for-byte, and rejects every private-key shape.
+ * is pinned byte-for-byte to an independent oracle, and rejects every private-key shape.
  *
  * @packageDocumentation
  */
@@ -40,7 +40,7 @@ export {
 export { seedToZpub, mnemonicToZpub } from './keys.js';
 export { mnemonicToIdentity, type IdentityOptions } from './identity.js';
 
-// ── PUBLIC-SIDE (watch-only, safe anywhere; mirrors hj-pay) ────────────────────
+// ── PUBLIC-SIDE (watch-only, safe anywhere) ───────────────────────────────
 export {
   zpubToAddress,
   zpubToAddressForAsset,

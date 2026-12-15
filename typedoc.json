@@ -19,8 +19,8 @@
     "*"
   ],
   "navigationLinks": {
-    "GitHub": "https://github.com/humanjavaenterprises/nostr-zpub-utils",
-    "Standard": "https://github.com/humanjavaenterprises/nostr-zpub-utils/blob/main/SPEC.md"
+    "GitHub": "https://github.com/HumanjavaEnterprises/nostr-zpub-utils",
+    "Standard": "https://github.com/HumanjavaEnterprises/nostr-zpub-utils/blob/main/SPEC.md"
   },
   "validation": {
     "invalidLink": true,

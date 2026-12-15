@@ -2,10 +2,10 @@
  * PUBLIC-SIDE (watch-only) logic — safe to run anywhere, INCLUDING a server.
  *
  * This module never sees a seed. It accepts EXTENDED PUBLIC KEYS ONLY and reads
- * addresses off them. Its address derivation MIRRORS hj-pay
- * (`colabrelay.sdk.src/src/pay/derive.ts`) byte-for-byte — same decode, same
+ * addresses off them. Its address derivation is pinned
+ * to an independent `node:crypto` oracle byte-for-byte — same decode, same
  * neutral re-serialization for @scure/bip32, same BIP84 P2WPKH bech32 encoding —
- * so the two libraries can never disagree about which address a `zpub` produces.
+ * so any watch-only consumer can never disagree about which address a `zpub` produces.
  *
  * Any input carrying private key material (xprv/yprv/zprv/tprv/uprv/vprv/Ltpv/
  * Mtpv/ttpv, an `nsec`, a WIF, a mnemonic, a raw 32-byte scalar) is rejected —
@@ -125,7 +125,7 @@ function resolveAsset(info: ZpubInfo, requested?: ChainAsset): ChainAsset {
 
 /**
  * Throw if `value` looks like PRIVATE key material — before any decode. Mirrors
- * hj-pay's `assertNoPrivateKeyMaterial`: rejects known private prefixes, a raw
+ * The hard private-key guard: rejects known private prefixes, a raw
  * 64-hex scalar, and anything that looks like a ≥12-word seed phrase.
  *
  * @param value - the string to screen
@@ -270,7 +270,7 @@ export function inspectZpub(zpub: string, label = 'zpub'): ZpubInfo {
 /**
  * Derive a BIP84 P2WPKH receive address from an account-level extended PUBLIC key.
  *
- * MIRRORS hj-pay's `deriveAddress`: neutral-versioned key → `HDKey.fromExtendedKey`
+ * Address derivation: neutral-versioned key → `HDKey.fromExtendedKey`
  * → `deriveChild(change).deriveChild(index)` → hash160(pubkey) → witness-v0 bech32.
  * Deterministic: same (zpub, index, change) → same address, forever.
  *
@@ -377,7 +377,7 @@ export interface ZpubCheck {
 }
 
 /**
- * Go-live preflight for a supplied account key — mirrors hj-pay's `checkXpub`.
+ * Go-live preflight for a supplied account key.
  * Never throws; returns findings so a caller (e.g. a /health probe) can surface
  * them without crashing.
  *
@@ -432,7 +432,7 @@ export function checkXpub(zpub: string, asset: ChainAsset, label = 'zpub'): Zpub
 }
 
 /**
- * Go-live guard — mirrors hj-pay's `assertDistinctXpubs`. The BTC and LTC account
+ * Go-live guard. The BTC and LTC account
  * keys MUST be different keys. Pasting the same key into both is the single most
  * likely mistake, and because `xpub`/`zpub` are ambiguous prefixes nothing else
  * would catch it — the two chains would derive different addresses from the same

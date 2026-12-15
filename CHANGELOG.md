@@ -158,13 +158,13 @@ Initial draft release — derive Bitcoin/Litecoin receiving keys from a Nostr id
   - `mnemonicToIdentity(mnemonic)` — the one-root tie-in: NIP-06 `npub` + BTC/LTC `zpub`s from a single
     mnemonic. Returns PUBLIC anchors only — never an `nsec` or seed. Uses the OPTIONAL peer
     `nostr-nsec-seedphrase`; throws a clear install hint if absent.
-- **Public-side (watch-only, safe anywhere; mirrors `hj-pay` byte-for-byte)**:
+- **Public-side (watch-only, safe anywhere; pinned byte-for-byte to an independent oracle)**:
   - `zpubToAddress` / `zpubToAddressForAsset` — BIP84 P2WPKH `bc1…`/`ltc1…` addresses from a public account
     key.
   - `inspectZpub` — asset/network/purpose/label/depth/fingerprint, no derivation.
   - `assertPublicOnly` / `assertNoPrivateKeyMaterial` — the hard guard: rejects every private-key shape on
     a prefix check AND the decoded key byte (catches a `zprv` re-versioned to wear a `zpub` prefix).
-  - `checkXpub` — go-live preflight (mirrors hj-pay): never throws, returns `{ ok, info, errors, warnings }`,
+  - `checkXpub` — go-live preflight: never throws, returns `{ ok, info, errors, warnings }`,
     flagging a wrong depth (≠ 3), a non-BIP84 purpose byte, or an ambiguous prefix.
   - `assertDistinctXpubs` — catches the same account key configured for both chains (fingerprint match).
 - **Safe-by-default addressing (LTC ambiguity fix).** `xpub`/`zpub`/`tpub`/`vpub` version bytes are shared by
@@ -172,10 +172,9 @@ Initial draft release — derive Bitcoin/Litecoin receiving keys from a Nostr id
   ambiguous prefix and throws `AmbiguousAssetError` otherwise — it never silently defaults to `bc1…` and
   hands out an unwatched wrong-chain address. A chain-definite prefix (`Ltub`/`Mtub`/`ttub`/`ypub`/`upub`)
   still needs no `asset`. The verified derivation math is unchanged.
-- **`versions.ts`** — the SLIP-132 version-byte map, `PUBLIC_VERSIONS` COPIED verbatim from `hj-pay` so the
-  two libraries never disagree, plus the `PRIVATE_VERSIONS` reject set.
+- **`versions.ts`** — the SLIP-132 version-byte map, `PUBLIC_VERSIONS` kept in lockstep with the downstream watch-only consumer, plus the `PRIVATE_VERSIONS` reject set.
 - **Tests (vitest)** — the published BIP84 vectors (char-for-char), the round-trip pin to an independent
-  `node:crypto`-only oracle (== hj-pay), the LTC independent cross-derivation + program-equality check, the
+  `node:crypto`-only oracle, the LTC independent cross-derivation + program-equality check, the
   full guard-rejection matrix, and the no-leak assertion. Plus a built-artifact smoke test over ESM + CJS.
 - Dual ESM + CommonJS build with `.d.ts` and a browser IIFE bundle. Runtime deps pinned exact to the audited
   stack (`@scure/bip32` 2.3.0, `@scure/bip39` 2.3.0, `@scure/base` 2.3.0, `@noble/hashes` 2.3.0).

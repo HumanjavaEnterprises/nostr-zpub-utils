@@ -24,13 +24,13 @@ seed — no separate wallet, no custody, deterministic and recoverable.
 - Seed-touching functions (`mnemonicToZpub`, `seedToZpub`, `mnemonicToIdentity`) are
   **client-side / enclave-side ONLY** (browser, NSE hardware enclave, an offline signer).
   They MUST NOT run on a shared server, a receiving rail, or anywhere the seed shouldn't
-  live. This is the exact inverse of `hj-pay`, which is watch-only and never sees a seed.
+  live. This is the exact inverse of a watch-only receiving service, which never sees a seed.
 - The library **outputs only PUBLIC material** — a BIP84 `zpub` (`vpub` on testnet), or addresses.
-  From that point on, everything is watch-only: `hj-pay` takes the `zpub` and derives
+  From that point on, everything is watch-only: a receiving service takes the `zpub` and derives
   addresses to receive. The seed never leaves the enclave.
 - The library **never persists, logs, or transmits** seed/mnemonic/private bytes, and
   **rejects private extended keys** (`xprv`/`zprv`/`Ltpv`/…) on any public-path input —
-  the same hard guard `hj-pay/derive.ts` uses (prefix AND decoded-version-byte).
+  a hard guard on both the prefix AND the decoded version byte.
 
 A conforming caller keeps the seed in the enclave, calls a derive function, and hands
 the resulting `zpub` to the watch-only world. If a design needs the seed on a server to
@@ -45,8 +45,8 @@ work, it is using this library wrong.
 | a BIP84 `zpub`/`vpub` (public) | `.../change/index` | a receive address (`bc1…`/`ltc1…`) |
 | a `zpub` | — | inspect: asset, network, purpose, SLIP-132 label |
 
-Account level (depth 3) is the export unit — the same shape `hj-pay` expects. Address
-derivation from a public `zpub` mirrors `hj-pay/derive.ts` byte-for-byte (shared logic,
+Account level (depth 3) is the export unit — the shape a watch-only receiving service expects. Address
+derivation from a public `zpub` is pinned byte-for-byte to an independent oracle (shared logic,
 BIP84 bech32, verified against published vectors) so the two libraries never disagree
 about which address a `zpub` produces.
 
@@ -62,7 +62,7 @@ mnemonicToIdentity(mnemonic: string, opts?: { seedphrase? }): Promise<{ // the t
   npub: string; zpubBTC: string; zpubLTC: string }>   // ⚠️ derives via nostr-nsec-seedphrase (optional peer);
                                                       //    returns PUBLIC anchors only (no nsec)
 
-// PUBLIC-SIDE (safe anywhere) — watch-only, mirrors hj-pay
+// PUBLIC-SIDE (safe anywhere) — watch-only
 zpubToAddress(zpub: string, opts?: { index?: number; change?: 0|1; asset?: 'BTC'|'LTC';
               network?: 'mainnet'|'testnet'; allowNonBip84?: boolean;
               allowNonAccountDepth?: boolean }): string
@@ -80,8 +80,8 @@ assertPublicOnly(key: string): void                   // throws on any xprv/zprv
 - **LTC cross-check:** no published BIP84 LTC vectors exist, so a second independent
   derivation path in the tests must agree, and the `ltc1…` witness programs must match
   the published BTC vectors' programs (Litecoin uses the same bech32 body).
-- **Round-trip:** `mnemonicToZpub` → `zpubToAddress` equals the same address `hj-pay`
-  derives from that `zpub` (the two libraries are pinned to each other by a shared vector).
+- **Round-trip:** `mnemonicToZpub` → `zpubToAddress` equals the address an independent
+  `node:crypto` oracle derives from that `zpub` (pinned by a shared vector).
 - **Guard:** every private-key shape (`xprv/yprv/zprv/tprv/uprv/vprv/Ltpv/Mtpv/ttpv`,
   raw 32-byte hex, a `zprv` re-versioned to wear a `zpub` prefix) is rejected by
   `assertPublicOnly` and by every public-path function.

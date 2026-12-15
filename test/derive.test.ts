@@ -7,8 +7,8 @@ import {
   AmbiguousAssetError,
 } from '../src/index.js';
 // The INDEPENDENT oracle (node:crypto only, shares no code with src/) — the
-// round-trip pin. hj-pay's own tests use this exact implementation, so agreeing
-// with it pins this library to hj-pay byte-for-byte.
+// round-trip pin. Agreeing with it pins this library byte-for-byte to any
+// consumer that uses the same oracle.
 import { refAddress, reVersion } from './ref-derive.mjs';
 import { MNEMONIC, BIP84_ZPUB, BIP84_FINGERPRINT, BTC_VECTORS, LTUB_VERSION_HEX } from './vectors.mjs';
 
@@ -17,7 +17,7 @@ describe('zpubToAddress — published BIP84 Bitcoin vectors (char-for-char)', ()
     expect(zpubToAddress(BIP84_ZPUB, { asset: 'BTC', change: change as 0 | 1, index })).toBe(address);
   });
 
-  it('round-trip pin: matches the independent node:crypto oracle (== hj-pay)', () => {
+  it('round-trip pin: matches the independent node:crypto oracle', () => {
     for (const { change, index, address } of BTC_VECTORS) {
       const oracle = refAddress(BIP84_ZPUB, 'bc', index, change).address;
       expect(oracle).toBe(address); // oracle reproduces the published vector

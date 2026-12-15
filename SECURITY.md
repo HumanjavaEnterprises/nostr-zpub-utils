@@ -51,5 +51,5 @@ reporting.
 
 Runtime dependencies are limited to the estate's audited set, pinned exact: `@scure/bip32`, `@scure/bip39`,
 `@scure/base`, `@noble/hashes`. `nostr-nsec-seedphrase` is an optional peer used only by
-`mnemonicToIdentity`; the core derivation has no Nostr dependency. The public-side address derivation mirrors
-`hj-pay` byte-for-byte and is pinned to it (and to the published BIP84 vectors) by the test suite.
+`mnemonicToIdentity`; the core derivation has no Nostr dependency. The public-side address derivation is
+pinned by the test suite to an independent `node:crypto` oracle and to the published BIP84 vectors.

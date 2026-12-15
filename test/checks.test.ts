@@ -16,7 +16,7 @@ function tweak(extendedKey: string, { versionHex, depth }: { versionHex?: string
   return b58check.encode(out);
 }
 
-describe('checkXpub — go-live preflight (mirrors hj-pay)', () => {
+describe('checkXpub — go-live preflight', () => {
   it('passes a correct BIP84 BTC account key (ok, no errors)', () => {
     // A proper depth-3 BIP84 zpub. The only warning is the intrinsic SLIP-132
     // ambiguity note (the `zpub` byte is shared by BTC/LTC) — depth and purpose
