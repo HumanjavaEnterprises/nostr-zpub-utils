@@ -84,7 +84,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^22.20.1",
+    "@types/node": "^24.19.4",
     "@typescript-eslint/eslint-plugin": "^8.65.0",
     "@typescript-eslint/parser": "^8.65.0",
     "@vitest/coverage-v8": "^4.1.12",
@@ -112,7 +112,7 @@
     "minimatch": "^11.0.6"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.24.0"
   },
   "sideEffects": false
 }

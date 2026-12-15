@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Minimum Node.js is now 24.24.0 (Node security release 2026-12-07); CI tests Node 24 and 26.
+
 ## [0.2.0] - 2026-11-10
 
 Fixes from the 2026-11-10 package review. Addresses derived from BIP84 keys are byte-identical to 0.1.1.

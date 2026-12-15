@@ -205,7 +205,7 @@ const partiallySigned = mine.toPsbt();                         // hand back; a c
 Dual ESM + CommonJS with full type declarations. Bundlers (Vite, webpack, esbuild) and Cloudflare Workers
 resolve the ESM build through the `browser` / `workerd` / `worker` export conditions. A minified IIFE for a
 plain `<script>` tag is served via unpkg/jsdelivr (`dist/browser/nostr-zpub-utils.min.js`, global
-`NostrZpubUtils`; the old `NostrZpubUtilities` name is kept as an alias). Node >= 22.12.
+`NostrZpubUtils`; the old `NostrZpubUtilities` name is kept as an alias). Node 24.24+.
 
 ### ESM (recommended)
 ```typescript
