@@ -4,9 +4,9 @@
 
 [![npm version](https://img.shields.io/npm/v/nostr-zpub-utils.svg)](https://www.npmjs.com/package/nostr-zpub-utils)
 [![npm downloads](https://img.shields.io/npm/dm/nostr-zpub-utils.svg)](https://www.npmjs.com/package/nostr-zpub-utils)
-[![License](https://img.shields.io/npm/l/nostr-zpub-utils.svg)](https://github.com/humanjavaenterprises/nostr-zpub-utils/blob/main/LICENSE)
+[![License](https://img.shields.io/npm/l/nostr-zpub-utils.svg)](https://github.com/HumanjavaEnterprises/nostr-zpub-utils/blob/main/LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
-[![Test Status](https://img.shields.io/github/actions/workflow/status/humanjavaenterprises/nostr-zpub-utils/ci.yml?branch=main&label=tests)](https://github.com/humanjavaenterprises/nostr-zpub-utils/actions)
+[![Test Status](https://img.shields.io/github/actions/workflow/status/HumanjavaEnterprises/nostr-zpub-utils/ci.yml?branch=main&label=tests)](https://github.com/HumanjavaEnterprises/nostr-zpub-utils/actions)
 [![Code Style](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://prettier.io/)
 
 </div>
@@ -16,7 +16,7 @@ the same seed, on the same curve.**
 
 Nostr keys and Bitcoin keys are the same curve (secp256k1), so a single BIP39 mnemonic yields *both* a Nostr
 identity (NIP-06 `m/44'/1237'/0'/0/0` → `npub`) and a hierarchy of receiving keys (BIP84 `m/84'/coin'/0'` →
-`zpub` → addresses). Where [`nostr-agentic-identity`](https://github.com/humanjavaenterprises/nostr-agentic-identity)
+`zpub` → addresses). Where [`nostr-agentic-identity`](https://github.com/HumanjavaEnterprises/nostr-agentic-identity)
 defines *who an agent is*, this defines *where value reaches it* — Bitcoin and Litecoin.
 
 > Status: **0.2** · Read **[SPEC.md](SPEC.md)** first — it is authoritative; the code here is a thin,
@@ -45,7 +45,7 @@ sides:
   signer) — **never a shared server**. They **output PUBLIC material only** — a `zpub`/`vpub`, an `npub` — and
   never return, log, persist, or transmit the seed, the mnemonic, or any private byte.
 - 👁️ **Public-side — watch-only, safe anywhere** (`zpubToAddress`, `inspectZpub`, `assertPublicOnly`). Reads
-  addresses off a public `zpub`. This side **mirrors [`hj-pay`](https://github.com/humanjavaenterprises)
+  addresses off a public `zpub`. This side **mirrors [`hj-pay`](https://github.com/HumanjavaEnterprises)
   byte-for-byte** — same decode, same BIP84 P2WPKH bech32 — so the two libraries never disagree about which
   address a `zpub` produces. It **rejects every private-key shape** (`xprv`/`zprv`/`Ltpv`/…, a raw scalar, a
   seed phrase, *and a `zprv` re-versioned to wear a `zpub` prefix*) on a prefix check AND on the decoded key
